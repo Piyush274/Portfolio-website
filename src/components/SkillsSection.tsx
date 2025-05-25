@@ -34,7 +34,7 @@ const SkillsSection = () => {
       skills: [
         'Git/GitHub',
         'Docker',
-        'Kubernetes',
+        'React Native',
         'AWS',
         'Firebase',
         'Solidity'
