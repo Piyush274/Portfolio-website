@@ -23,9 +23,9 @@ const ProjectsSection = () => {
       githubUrl: '#'
     },
     {
-      title: 'TaskFlow Pro',
-      description: 'A comprehensive project management tool with team collaboration features, real-time updates, and advanced analytics dashboard.',
-      techStack: ['React.js', 'Node.js', 'PostgreSQL', 'Redux'],
+      title: 'UrgentBlood',
+      description: 'A bridge between donors and receipents where users can search blood donors with their blood type and location',
+      techStack: ['Next.js', 'NeonDb', 'Google Maps', 'Prisma'],
       liveUrl: '#',
       githubUrl: '#'
     },
