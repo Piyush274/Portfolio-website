@@ -30,9 +30,9 @@ const ProjectsSection = () => {
       githubUrl: '#'
     },
     {
-      title: 'E-Commerce Hub',
-      description: 'Full-featured e-commerce platform with payment integration, inventory management, and admin dashboard.',
-      techStack: ['Next.js', 'Stripe', 'MongoDB', 'Prisma'],
+      title: 'BlogVerse',
+      description: 'Full-featured blog platform where user can create blogs, manage blogs, delete blogs.',
+      techStack: ['Next.js', 'Prisma', 'NeonDn', 'Prisma'],
       liveUrl: '#',
       githubUrl: '#'
     },
