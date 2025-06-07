@@ -107,8 +107,8 @@ const AboutSection = () => {
           </p>
           
           <motion.a
-            href="/Piyush_CV.pdf"
-            download="Piyush_CV.pdf"
+            href="/PiyushSangam_CV.pdf"
+            download="PiyushSangam_CV.pdf"
             className="inline-flex items-center px-6 py-3 bg-[#222222] text-white rounded-lg hover:bg-[#7B7B7B] transition-colors duration-300"
             whileHover={{ y: -2 }}
             whileTap={{ scale: 0.95 }}
