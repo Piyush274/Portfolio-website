@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin } from 'lucide-react';
 import toast from 'react-hot-toast';
+import emailjs from '@emailjs/browser';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -8,28 +9,66 @@ const ContactSection = () => {
     email: '',
     message: ''
   });
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
-  const handleSubmit = (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log('Form submitted:', formData);
     
-    // Show success toast
-    toast.success('Message sent successfully! I will get back to you soon.', {
-      duration: 3000,
-      position: 'top-center',
-      style: {
-        background: '#222222',
-        color: '#fff',
-        borderRadius: '8px',
-      },
-    });
+    // Validate form fields
+    if (!formData.name.trim() || !formData.email.trim() || !formData.message.trim()) {
+      toast.error('Please fill in all fields');
+      return;
+    }
 
-    // Reset form
-    setFormData({
-      name: '',
-      email: '',
-      message: ''
-    });
+    // Validate email format
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(formData.email)) {
+      toast.error('Please enter a valid email address');
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      // Send email via EmailJS
+     await emailjs.send("service_pvmg2eu","template_qp47y8a",{
+     name: formData.name,
+     time: "Now",
+     message: formData.message,
+     email: formData.email,
+     },"SvvVFaBm31l9MSLgd");
+
+      // Success notification
+      toast.success('Message sent successfully! I will respond soon.', {
+        duration: 4000,
+        position: 'top-center',
+        style: {
+          background: '#222222',
+          color: '#fff',
+          borderRadius: '8px',
+        },
+      });
+
+      // Reset form
+      setFormData({
+        name: '',
+        email: '',
+        message: ''
+      });
+
+    } catch (error) {
+      console.error('Failed to send message:', error);
+      toast.error('Failed to send message. Please try again or email me directly at piyushsangam222@gmail.com', {
+        duration: 5000,
+        position: 'top-center',
+        style: {
+          background: '#ff3333',
+          color: '#fff',
+          borderRadius: '8px',
+        },
+      });
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement>) => {
@@ -65,16 +104,6 @@ const ContactSection = () => {
                 </div>
               </div>
               
-              {/* <div className="flex items-center">
-                <div className="p-3 bg-[#F8F8F8] rounded-lg mr-4">
-                  <Phone size={24} className="text-[#222222]" />
-                </div>
-                <div>
-                  <h4 className="font-semibold text-[#222222]">Phone</h4>
-                  <p className="text-[#7B7B7B]">+91 6392448979</p>
-                </div> 
-              </div> */}
-              
               <div className="flex items-center">
                 <div className="p-3 bg-[#F8F8F8] rounded-lg mr-4">
                   <MapPin size={24} className="text-[#222222]" />
@@ -92,7 +121,7 @@ const ContactSection = () => {
             <form onSubmit={handleSubmit} className="space-y-6">
               <div>
                 <label htmlFor="name" className="block text-[#222222] font-medium mb-2">
-                  Name
+                  Name *
                 </label>
                 <input
                   type="text"
@@ -108,7 +137,7 @@ const ContactSection = () => {
               
               <div>
                 <label htmlFor="email" className="block text-[#222222] font-medium mb-2">
-                  Email
+                  Email *
                 </label>
                 <input
                   type="email"
@@ -124,7 +153,7 @@ const ContactSection = () => {
               
               <div>
                 <label htmlFor="message" className="block text-[#222222] font-medium mb-2">
-                  Message
+                  Message *
                 </label>
                 <textarea
                   id="message"
@@ -140,9 +169,22 @@ const ContactSection = () => {
               
               <button
                 type="submit"
-                className="w-full bg-[#222222] text-white py-3 px-6 rounded-lg hover:bg-[#7B7B7B] transition-colors duration-300 font-medium"
+                disabled={isSubmitting}
+                className={`w-full bg-[#222222] text-white py-3 px-6 rounded-lg hover:bg-[#7B7B7B] transition-colors duration-300 font-medium ${
+                  isSubmitting ? 'opacity-70 cursor-not-allowed' : ''
+                }`}
               >
-                Send Message
+                {isSubmitting ? (
+                  <span className="flex items-center justify-center">
+                    <svg className="animate-spin -ml-1 mr-2 h-4 w-4 text-white" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+                      <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4"></circle>
+                      <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+                    </svg>
+                    Sending...
+                  </span>
+                ) : (
+                  'Send Message'
+                )}
               </button>
             </form>
           </div>

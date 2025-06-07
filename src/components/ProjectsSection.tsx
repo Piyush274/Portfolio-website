@@ -7,50 +7,57 @@ const ProjectsSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const projects = [
-    {
-      title: 'Chatalaxy',
-      description: 'A modern social media platform built with MERN stack featuring real-time messaging, user authentication, post sharing, and interactive user profiles.',
-      techStack: ['MongoDB', 'Express.js', 'React.js', 'Tanstack Query'],
-      liveUrl: 'https://chatalaxy.onrender.com/',
-      githubUrl: 'https://github.com/Piyush274/Chatalaxy'
-    },
-    {
-      title: 'GeminiForms',
-      description: 'An intelligent form builder application powered by Google Gemini AI that automatically generates forms based on user requirements and natural language input.',
-      techStack: ['React.js', 'TypeScript', 'Gemini AI', 'Tailwind CSS'],
-      liveUrl: '#',
-      githubUrl: '#'
-    },
-    {
-      title: 'UrgentBlood',
-      description: 'A bridge between donors and receipents where users can search blood donors with their blood type and location',
-      techStack: ['Next.js', 'NeonDb', 'Google Maps', 'Prisma'],
-      liveUrl: '#',
-      githubUrl: '#'
-    },
-    {
-      title: 'BlogVerse',
-      description: 'Full-featured blog platform where user can create blogs, manage blogs, delete blogs.',
-      techStack: ['Next.js', 'Prisma', 'NeonDn', 'Prisma'],
-      liveUrl: '#',
-      githubUrl: '#'
-    },
-    {
-      title: 'Weather Dashboard',
-      description: 'Interactive weather application with real-time forecasts, location-based services, and detailed analytics.',
-      techStack: ['React.js', 'Weather API', 'Chart.js', 'CSS3'],
-      liveUrl: '#',
-      githubUrl: '#'
-    },
-    {
-      title: 'Blog Platform',
-      description: 'Modern blogging platform with markdown support, user authentication, and content management system.',
-      techStack: ['Next.js', 'Firebase', 'Markdown', 'Tailwind CSS'],
-      liveUrl: '#',
-      githubUrl: '#'
-    }
-  ];
+const projects = [
+  {
+    title: 'BlogVerse',
+    description:
+      'A full-stack SaaS blogging platform built with Next.js, enabling users to create, manage, and monetize blog content with ease. Integrated with Stripe for multi-tier subscription plans and Clerk for authentication.',
+    techStack: ['Next.js', 'Stripe', 'NeonDB', 'Clerk'],
+    liveUrl: 'https://blogverse-nu.vercel.app',
+    githubUrl: 'https://github.com/Piyush274/BlogVerse',
+  },
+  {
+    title: 'Chatalaxy',
+    description:
+      'A real-time MERN stack social media platform featuring user authentication, live messaging, post interactions, notifications, and customizable user profiles.',
+    techStack: ['MongoDB', 'Express.js', 'React.js', 'TanStack Query'],
+    liveUrl: 'https://chatalaxy.onrender.com',
+    githubUrl: 'https://github.com/Piyush274/Chatalaxy',
+  },
+  {
+    title: 'UrgentBlood',
+    description:
+      'A life-saving platform connecting blood donors with recipients based on blood type and location. Built to facilitate real-time search and communication using location and SMS services.',
+    techStack: ['Next.js', 'MongoDB', 'Google Maps API', 'Twilio'],
+    liveUrl: 'https://github.com/Piyush274/urgentBlood',
+    githubUrl: 'https://github.com/Piyush274/urgentBlood',
+  },
+  {
+    title: 'Expense Tracker',
+    description:
+      'A sleek and user-friendly mobile application developed in React Native to monitor income and expenses. Features include category-based tracking, budget management, and interactive data visualization.',
+    techStack: ['React Native', 'TypeScript', 'Expo', 'React Navigation'],
+    liveUrl: 'https://github.com/Piyush274',
+    githubUrl: 'https://github.com/Piyush274',
+  },
+  {
+    title: 'Police FIR System',
+    description:
+      'A decentralized application (dApp) leveraging blockchain to file and manage FIRs transparently. Ensures immutability and traceability of public safety records using smart contracts.',
+    techStack: ['Solidity', 'Ethereum', 'Smart Contracts', 'Web3.js'],
+    liveUrl: 'https://github.com/Piyush274',
+    githubUrl: 'https://github.com/Piyush274',
+  },
+  {
+    title: 'Women Safety Platform',
+    description:
+      'A Flutter-based mobile app designed for women’s safety, providing SOS emergency alerts, real-time location tracking, and instant communication with trusted contacts.',
+    techStack: ['Flutter', 'Firebase', 'Google Maps API', 'Dart'],
+    liveUrl: 'https://github.com/Piyush274',
+    githubUrl: 'https://github.com/Piyush274',
+  },
+];
+
 
   return (
     <section id="projects" className="py-20 bg-white">
