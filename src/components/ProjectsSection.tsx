@@ -32,19 +32,19 @@ const projects = [
     liveUrl: 'https://github.com/Piyush274/urgentBlood',
     githubUrl: 'https://github.com/Piyush274/urgentBlood',
   },
+    {
+    title: 'Police FIR System',
+    description:
+      'A decentralized application (dApp) leveraging blockchain to file and manage FIRs transparently. Ensures immutability and traceability of public safety records using smart contracts.',
+    techStack: ['Solidity', 'Ethereum', 'Smart Contracts', 'Web3.js'],
+    liveUrl: 'https://digitalfir.vercel.app',
+    githubUrl: 'https://github.com/Piyush274/Decentralized-Police-FIR-System',
+  },
   {
     title: 'Expense Tracker',
     description:
       'A sleek and user-friendly mobile application developed in React Native to monitor income and expenses. Features include category-based tracking, budget management, and interactive data visualization.',
     techStack: ['React Native', 'TypeScript', 'Expo', 'React Navigation'],
-    liveUrl: 'https://github.com/Piyush274',
-    githubUrl: 'https://github.com/Piyush274',
-  },
-  {
-    title: 'Police FIR System',
-    description:
-      'A decentralized application (dApp) leveraging blockchain to file and manage FIRs transparently. Ensures immutability and traceability of public safety records using smart contracts.',
-    techStack: ['Solidity', 'Ethereum', 'Smart Contracts', 'Web3.js'],
     liveUrl: 'https://github.com/Piyush274',
     githubUrl: 'https://github.com/Piyush274',
   },
