@@ -51,7 +51,7 @@ const HeroSection = () => {
               transition={{ duration: 0.8, delay: 1 }}
               className="text-lg text-[#7B7B7B] mb-12 max-w-xl mx-auto lg:mx-0"
             >
-            I'm a 3rd-year student at NIT Hamirpur (H.P.), India, with a deep passion for web development and blockchain development.
+            I'm a 3rd-year student at NIT Hamirpur, India, with a deep passion for web development and blockchain development.
             </motion.p>
             
             <motion.div
@@ -100,7 +100,7 @@ const HeroSection = () => {
           >
             <div className="relative">
               <motion.div
-                className="w-80 h-80 rounded-full bg-gradient-to-br from-[#222222] to-[#7B7B7B] p-1"
+                className="w-80 h-80 rounded-full bg-gradient-to-br from-[#222222] to-[#7B7B7B] p-0.5"
               >
                 <div className="w-full h-full rounded-full p-0.5">
                   <img 

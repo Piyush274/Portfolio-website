@@ -9,32 +9,33 @@ const AboutSection = () => {
   const ref = useRef(null);
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
-  const timelineItems = [
-    {
-      type: 'experience',
-      title: 'Full Stack Web Developer',
-      company: 'Next24tech Technology & Services LLP',
-      period: 'Mar 2025 - May 2025',
-      description: 'Developing modern web applications using MERN stack technologies, implementing responsive designs, and optimizing application performance.',
-      icon: <Briefcase size={20} />
-    },
-    {
-      type: 'education',
-      title: 'B.Tech in Electronics and Communication Engineering',
-      company: 'NIT Hamirpur',
-      period: '2024 - 2027',
-      description: 'Pursuing Bachelor of Technology in Electronics and Communication Engineering with focus on programming and software development.',
-      icon: <GraduationCap size={20} />
-    },
-    {
-      type: 'education',
-      title: 'Schooling',
-      company: 'City Montessori School, Lucknow',
-      period: '2010 - 2022',
-      description: 'Completed secondary and higher secondary education with strong foundation in mathematics and sciences.',
-      icon: <GraduationCap size={20} />
-    }
-  ];
+const timelineItems = [ 
+  {
+    type: 'experience',
+    title: 'Full Stack Developer',
+    company: 'Nexada, Dubai, United Arab Emirates (Remote)', 
+    period: 'June 2025 - Present',
+    description: 'Built and maintained backends using Django and Django Rest Framework, implemented API endpoints, integrated with React for responsive UI, and contributed to DevOps routines for smooth delivery and performance optimization.',
+    icon: <Briefcase size={20} />
+  },
+  {
+    type: 'education',
+    title: 'B.Tech in Electronics and Communication Engineering',
+    company: 'NIT Hamirpur, Himachal Pradesh',
+    period: '2024 - 2027',
+    description: 'Pursuing Bachelor of Technology in Electronics and Communication Engineering with a focus on programming and software development.',
+    icon: <GraduationCap size={20} />
+  },
+  {
+    type: 'education',
+    title: 'Schooling',
+    company: 'City Montessori School, Lucknow',
+    period: '2010 - 2022',
+    description: 'Completed secondary and higher secondary education with a strong foundation in mathematics and sciences.',
+    icon: <GraduationCap size={20} />
+  }
+];
+
 
   return (
     <section id="about" className="py-20 bg-white">
