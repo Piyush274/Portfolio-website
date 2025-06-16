@@ -107,7 +107,7 @@ const timelineItems = [
             technical expertise and creative problem-solving to every project.
           </p>
           
-          <motion.a
+          {/* <motion.a
             href="/PiyushSangam_CV.pdf"
             download="PiyushSangam_CV.pdf"
             className="inline-flex items-center px-6 py-3 bg-[#222222] text-white rounded-lg hover:bg-[#7B7B7B] transition-colors duration-300"
@@ -116,7 +116,7 @@ const timelineItems = [
           >
             <Download size={20} className="mr-2" />
             Download CV
-          </motion.a>
+          </motion.a> */}
         </motion.div>
       </div>
     </section>
