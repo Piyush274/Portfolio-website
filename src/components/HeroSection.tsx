@@ -182,13 +182,21 @@ const HeroSection = () => {
           >
             <div className="relative">
               <motion.div
-                className="w-80 h-80 rounded-full bg-gradient-to-br from-[#222222] to-[#7B7B7B] p-0.5"
+                className="w-80 h-80 rounded-full bg-gradient-to-br from-[#222222] to-[#7B7B7B] p-1 shadow-2xl overflow-hidden"
+                whileHover={{ scale: 1.02 }}
+                transition={{ duration: 0.3 }}
               >
-                <div className="w-full h-full rounded-full p-0.5">
+                <div className="w-full h-full rounded-full overflow-hidden bg-white">
                   <img 
-                    src="/profile.jpeg" 
-                    alt="Piyush's Profile"
-                    className="w-full h-full rounded-full object-cover"
+                    src="/profile.png" 
+                    alt="Piyush Sangam"
+                    className="w-full h-full rounded-full object-cover object-top"
+                    onError={(e) => {
+                      const target = e.currentTarget as HTMLImageElement;
+                      if (!target.src.endsWith('/profile.jpeg')) {
+                        target.src = '/profile.jpeg';
+                      }
+                    }}
                   />
                 </div>
               </motion.div>
