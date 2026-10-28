@@ -1,5 +1,5 @@
 import React, { useState } from 'react';
-import { Mail, MapPin } from 'lucide-react';
+import { Mail, MapPin, Phone } from 'lucide-react';
 import toast from 'react-hot-toast';
 import emailjs from '@emailjs/browser';
 
@@ -100,7 +100,21 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-[#222222]">Email</h4>
-                  <p className="text-[#7B7B7B]">piyushsangam222@gmail.com</p>
+                  <a href="mailto:piyushsangam222@gmail.com" className="text-[#7B7B7B] hover:text-[#222222] transition-colors">
+                    piyushsangam222@gmail.com
+                  </a>
+                </div>
+              </div>
+
+              <div className="flex items-center">
+                <div className="p-3 bg-[#F8F8F8] rounded-lg mr-4">
+                  <Phone size={24} className="text-[#222222]" />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-[#222222]">Phone</h4>
+                  <a href="tel:+916392448979" className="text-[#7B7B7B] hover:text-[#222222] transition-colors">
+                    +91 6392448979
+                  </a>
                 </div>
               </div>
               
@@ -110,7 +124,7 @@ const ContactSection = () => {
                 </div>
                 <div>
                   <h4 className="font-semibold text-[#222222]">Location</h4>
-                  <p className="text-[#7B7B7B]">India</p>
+                  <p className="text-[#7B7B7B]">NIT Hamirpur, India</p>
                 </div>
               </div>
             </div>

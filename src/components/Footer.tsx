@@ -1,5 +1,5 @@
 import React from 'react';
-import { Github, Linkedin, Heart, Mail } from 'lucide-react';
+import { Github, Linkedin, Heart, Mail, Code2 } from 'lucide-react';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -11,6 +11,7 @@ const Footer = () => {
     { label: 'Skills', href: '#skills' },
     { label: 'Portfolio', href: '#projects' },
     { label: 'Services', href: '#services' },
+    { label: 'Curriculum Vitae (CV)', href: '/cv' },
   ];
 
   return (
@@ -22,9 +23,8 @@ const Footer = () => {
             <h3 className="text-2xl font-bold mb-4 cursor-pointer" onClick={scrollToTop}>
               Piyush Sangam
             </h3>
-            <p className="text-[#7B7B7B] leading-relaxed">
-              Full Stack Web Developer passionate about creating innovative digital solutions 
-              that make a difference.
+            <p className="text-[#7B7B7B] leading-relaxed text-sm">
+              Full Stack Web Developer, AI Engineering & Automation Specialist passionate about engineering high-performance web systems and intelligent agentic workflows.
             </p>
           </div>
 
@@ -47,11 +47,12 @@ const Footer = () => {
           {/* Social & Contact */}
           <div>
             <h4 className="text-lg font-semibold mb-4">Connect</h4>
-            <div className="flex space-x-4 mb-4">
+            <div className="flex space-x-3 mb-4">
               <a
                 href="https://github.com/Piyush274"
                 target="_blank"
                 rel="noopener noreferrer"
+                title="GitHub"
                 className="p-2 bg-[#7B7B7B] rounded-lg hover:bg-white hover:text-[#222222] transition-colors duration-300"
               >
                 <Github size={20} />
@@ -60,12 +61,23 @@ const Footer = () => {
                 href="https://www.linkedin.com/in/piyush-sangam-45b42034b/"
                 target="_blank"
                 rel="noopener noreferrer"
+                title="LinkedIn"
                 className="p-2 bg-[#7B7B7B] rounded-lg hover:bg-white hover:text-[#222222] transition-colors duration-300"
               >
                 <Linkedin size={20} />
               </a>
               <a
+                href="https://leetcode.com/u/piyush_274/"
+                target="_blank"
+                rel="noopener noreferrer"
+                title="LeetCode"
+                className="p-2 bg-[#7B7B7B] rounded-lg hover:bg-white hover:text-[#222222] transition-colors duration-300"
+              >
+                <Code2 size={20} />
+              </a>
+              <a
                 href="mailto:piyushsangam222@gmail.com"
+                title="Email"
                 className="p-2 bg-[#7B7B7B] rounded-lg hover:bg-white hover:text-[#222222] transition-colors duration-300"
               >
                 <Mail size={20} />
@@ -80,7 +92,7 @@ const Footer = () => {
         {/* Bottom Bar */}
         <div className="border-t border-[#7B7B7B]/20 mt-8 pt-8 flex justify-center items-center">
           <p className="text-[#7B7B7B] text-sm flex items-center">
-            © 2025 Piyush Sangam. Made with <Heart size={16} className="mx-1 text-red-500" /> and code.
+            © 2026 Piyush Sangam. Made with <Heart size={16} className="mx-1 text-red-500" /> and code.
           </p>
         </div>
       </div>
