@@ -2,6 +2,7 @@ import React from 'react';
 import { motion } from 'framer-motion';
 import { Github, Linkedin, Mail, ArrowDown, Code2, FileText, Download, Eye } from 'lucide-react';
 import { useCvModal } from '../context/CvModalContext';
+import { WhatsAppIcon, WHATSAPP_LINK } from './WhatsAppIcon';
 
 const HeroSection = () => {
   const { openCv } = useCvModal();
@@ -157,6 +158,17 @@ const HeroSection = () => {
                 whileTap={{ scale: 0.95 }}
               >
                 <Mail size={22} />
+              </motion.a>
+              <motion.a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="WhatsApp Me (+91 6392448979)"
+                className="p-3 bg-[#222222] text-white rounded-full hover:bg-[#25D366] transition-colors duration-300"
+                whileHover={{ scale: 1.1, y: -2 }}
+                whileTap={{ scale: 0.95 }}
+              >
+                <WhatsAppIcon size={22} />
               </motion.a> 
             </motion.div>
           </motion.div>

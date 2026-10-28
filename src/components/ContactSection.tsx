@@ -1,7 +1,8 @@
 import React, { useState } from 'react';
-import { Mail, MapPin, Phone } from 'lucide-react';
+import { Mail, MapPin, Phone, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 import emailjs from '@emailjs/browser';
+import { WhatsAppIcon, WHATSAPP_LINK } from './WhatsAppIcon';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -117,6 +118,24 @@ const ContactSection = () => {
                   </a>
                 </div>
               </div>
+
+              <div className="flex items-center">
+                <div className="p-3 bg-[#25D366]/10 text-[#25D366] rounded-lg mr-4">
+                  <WhatsAppIcon size={24} />
+                </div>
+                <div>
+                  <h4 className="font-semibold text-[#222222]">WhatsApp</h4>
+                  <a
+                    href={WHATSAPP_LINK}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="text-[#25D366] hover:text-[#1ea952] font-medium transition-colors inline-flex items-center text-sm"
+                  >
+                    Chat on WhatsApp (+91 6392448979)
+                    <ExternalLink size={13} className="ml-1" />
+                  </a>
+                </div>
+              </div>
               
               <div className="flex items-center">
                 <div className="p-3 bg-[#F8F8F8] rounded-lg mr-4">
@@ -127,6 +146,28 @@ const ContactSection = () => {
                   <p className="text-[#7B7B7B]">NIT Hamirpur, India</p>
                 </div>
               </div>
+            </div>
+
+            {/* Direct WhatsApp Callout */}
+            <div className="mt-8 p-6 bg-gradient-to-br from-[#25D366]/10 to-[#128C7E]/10 border border-[#25D366]/25 rounded-2xl">
+              <div className="flex items-center space-x-3 mb-2">
+                <span className="p-2 bg-[#25D366] text-white rounded-lg shadow-sm">
+                  <WhatsAppIcon size={20} />
+                </span>
+                <h4 className="font-bold text-[#222222]">Prefer direct chat?</h4>
+              </div>
+              <p className="text-sm text-[#7B7B7B] mb-4 leading-relaxed">
+                Reach out instantly on WhatsApp for freelance opportunities, full-time roles, or tech collabs.
+              </p>
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center px-5 py-2.5 bg-[#25D366] hover:bg-[#20ba59] text-white font-semibold text-sm rounded-xl shadow-md hover:shadow-lg transition-all duration-200 cursor-pointer"
+              >
+                <WhatsAppIcon size={18} className="mr-2" />
+                WhatsApp Me
+              </a>
             </div>
           </div>
 

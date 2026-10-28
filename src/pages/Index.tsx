@@ -9,6 +9,7 @@ import ProjectsSection from '../components/ProjectsSection';
 import ServicesSection from '../components/ServicesSection';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
+import WhatsAppFloatingButton from '../components/WhatsAppFloatingButton';
 
 const Index = () => {
   const { scrollYProgress } = useScroll();
@@ -38,6 +39,7 @@ const Index = () => {
       </main>
       
       <Footer />
+      <WhatsAppFloatingButton />
     </div>
   );
 };

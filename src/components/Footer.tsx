@@ -1,5 +1,6 @@
 import React from 'react';
 import { Github, Linkedin, Heart, Mail, Code2 } from 'lucide-react';
+import { WhatsAppIcon, WHATSAPP_LINK } from './WhatsAppIcon';
 
 const Footer = () => {
   const scrollToTop = () => {
@@ -82,10 +83,27 @@ const Footer = () => {
               >
                 <Mail size={20} />
               </a>
+              <a
+                href={WHATSAPP_LINK}
+                target="_blank"
+                rel="noopener noreferrer"
+                title="WhatsApp Me (+91 6392448979)"
+                className="p-2 bg-[#7B7B7B] rounded-lg hover:bg-[#25D366] hover:text-white transition-colors duration-300"
+              >
+                <WhatsAppIcon size={20} />
+              </a>
             </div>
-            <p className="text-[#7B7B7B] text-sm">
+            <p className="text-[#7B7B7B] text-sm mb-1">
               piyushsangam222@gmail.com
             </p>
+            <a
+              href={WHATSAPP_LINK}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="text-[#7B7B7B] hover:text-[#25D366] text-sm transition-colors block"
+            >
+              +91 6392448979 (WhatsApp)
+            </a>
           </div>
         </div>
 

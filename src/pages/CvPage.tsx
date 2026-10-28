@@ -1,6 +1,7 @@
 import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, ExternalLink, FileText, Loader2, Maximize2 } from 'lucide-react';
+import { WhatsAppIcon, WHATSAPP_LINK } from '../components/WhatsAppIcon';
 
 const RESUME_PATH = '/Piyush_Sangam_NITH_Resume.pdf';
 const RESUME_DOWNLOAD_NAME = 'Piyush_Sangam_Resume.pdf';
@@ -38,6 +39,16 @@ const CvPage: React.FC = () => {
 
         {/* Action Buttons */}
         <div className="flex items-center space-x-2.5">
+          <a
+            href={WHATSAPP_LINK}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-[#25D366] hover:text-white rounded-lg transition-colors duration-200"
+          >
+            <WhatsAppIcon size={15} className="sm:mr-1.5" />
+            <span className="hidden sm:inline">WhatsApp Me</span>
+          </a>
+
           <a
             href={RESUME_PATH}
             target="_blank"

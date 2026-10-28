@@ -1,6 +1,7 @@
 import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, ExternalLink, FileText, Loader2, Maximize2 } from 'lucide-react';
+import { WhatsAppIcon, WHATSAPP_LINK } from './WhatsAppIcon';
 
 interface CvModalProps {
   isOpen: boolean;
@@ -89,6 +90,18 @@ const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
                 >
                   <ExternalLink size={15} className="sm:mr-1.5" />
                   <span className="hidden sm:inline">New Tab</span>
+                </a>
+
+                {/* WhatsApp Action */}
+                <a
+                  href={WHATSAPP_LINK}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title="WhatsApp Me (+91 6392448979)"
+                  className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm font-medium text-emerald-700 bg-emerald-50 hover:bg-[#25D366] hover:text-white rounded-lg transition-colors duration-200"
+                >
+                  <WhatsAppIcon size={15} className="sm:mr-1.5" />
+                  <span className="hidden sm:inline">WhatsApp</span>
                 </a>
 
                 {/* Download Button */}
