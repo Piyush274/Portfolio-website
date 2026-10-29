@@ -2,6 +2,7 @@ import React, { useState } from 'react';
 import { Link } from 'react-router-dom';
 import { ArrowLeft, Download, ExternalLink, FileText, Loader2, Maximize2 } from 'lucide-react';
 import { WhatsAppIcon, WHATSAPP_LINK } from '../components/WhatsAppIcon';
+import { trackCvAction } from '../lib/analyticsTracker';
 
 const RESUME_PATH = '/Piyush_Sangam_NITH_Resume.pdf';
 const RESUME_DOWNLOAD_NAME = 'Piyush_Sangam_Resume.pdf';
@@ -62,6 +63,7 @@ const CvPage: React.FC = () => {
           <a
             href={RESUME_PATH}
             download={RESUME_DOWNLOAD_NAME}
+            onClick={() => trackCvAction('download_pdf')}
             className="inline-flex items-center px-4 py-1.5 text-xs sm:text-sm font-medium text-white bg-[#222222] hover:bg-[#3d3d3d] rounded-lg transition-colors duration-200 shadow-sm"
           >
             <Download size={15} className="sm:mr-1.5" />

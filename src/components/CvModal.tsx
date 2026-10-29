@@ -2,6 +2,7 @@ import React, { useEffect, useState } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Download, ExternalLink, FileText, Loader2, Maximize2 } from 'lucide-react';
 import { WhatsAppIcon, WHATSAPP_LINK } from './WhatsAppIcon';
+import { trackCvAction } from '../lib/analyticsTracker';
 
 interface CvModalProps {
   isOpen: boolean;
@@ -26,6 +27,7 @@ const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
       document.body.style.overflow = 'hidden';
       window.addEventListener('keydown', handleKeyDown);
       setIsLoading(true);
+      trackCvAction('view_modal');
     } else {
       document.body.style.overflow = '';
     }
@@ -108,6 +110,7 @@ const CvModal: React.FC<CvModalProps> = ({ isOpen, onClose }) => {
                 <a
                   href={RESUME_PATH}
                   download={RESUME_DOWNLOAD_NAME}
+                  onClick={() => trackCvAction('download_pdf')}
                   title="Download CV"
                   className="inline-flex items-center px-3 py-1.5 text-xs sm:text-sm font-medium text-white bg-[#222222] hover:bg-[#3d3d3d] rounded-lg transition-colors duration-200 shadow-sm"
                 >

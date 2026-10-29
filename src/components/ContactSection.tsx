@@ -3,6 +3,7 @@ import { Mail, MapPin, Phone, ExternalLink } from 'lucide-react';
 import toast from 'react-hot-toast';
 import emailjs from '@emailjs/browser';
 import { WhatsAppIcon, WHATSAPP_LINK } from './WhatsAppIcon';
+import { trackContactSubmit } from '../lib/analyticsTracker';
 
 const ContactSection = () => {
   const [formData, setFormData] = useState({
@@ -37,6 +38,9 @@ const ContactSection = () => {
      message: formData.message,
      email: formData.email,
      },"SvvVFaBm31l9MSLgd");
+
+      // Track contact form submission
+      trackContactSubmit(formData.name, formData.email);
 
       // Success notification
       toast.success('Message sent successfully! I will respond soon.', {
