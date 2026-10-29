@@ -44,6 +44,7 @@ export interface AnalyticsEvent {
   location: GeoLocation;
   device: DeviceInfo;
   referrer: string;
+  isBot?: boolean;
 }
 
 export interface VisitorSession {
@@ -58,6 +59,7 @@ export interface VisitorSession {
   referrer: string;
   pagesVisited: string[];
   totalActions: number;
+  isBot?: boolean;
   events: AnalyticsEvent[];
 }
 

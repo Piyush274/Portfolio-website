@@ -48,7 +48,8 @@ import {
   exportAnalyticsCSV,
   exportAnalyticsJSON,
   subscribeToLiveEvents,
-  fetchAllCloudEvents
+  fetchAllCloudEvents,
+  isBotSession
 } from '../lib/analyticsStorage';
 import toast from 'react-hot-toast';
 
@@ -76,6 +77,7 @@ export const AdminPage: React.FC = () => {
   const [searchQuery, setSearchQuery] = useState('');
   const [filterType, setFilterType] = useState<'all' | 'today' | 'mobile' | 'desktop' | 'conversions'>('all');
   const [activeTab, setActiveTab] = useState<'overview' | 'visitors' | 'feed'>('overview');
+  const [hideBots, setHideBots] = useState<boolean>(true);
 
   // Load events
   const loadData = async () => {
@@ -168,12 +170,28 @@ export const AdminPage: React.FC = () => {
     return groupEventsIntoSessions(events);
   }, [events]);
 
+  const botSessionsCount = useMemo(() => {
+    return sessions.filter((s) => s.isBot || isBotSession(s)).length;
+  }, [sessions]);
+
+  const activeSessions = useMemo(() => {
+    return hideBots ? sessions.filter((s) => !s.isBot && !isBotSession(s)) : sessions;
+  }, [sessions, hideBots]);
+
+  const activeEvents = useMemo(() => {
+    if (!hideBots) return events;
+    const botSessionIds = new Set(
+      sessions.filter((s) => s.isBot || isBotSession(s)).map((s) => s.sessionId)
+    );
+    return events.filter((ev) => !botSessionIds.has(ev.sessionId) && !ev.isBot);
+  }, [events, sessions, hideBots]);
+
   // Filtered Sessions
   const filteredSessions = useMemo(() => {
     const now = Date.now();
     const oneDayAgo = now - 24 * 60 * 60 * 1000;
 
-    return sessions.filter((session) => {
+    return activeSessions.filter((session) => {
       // Type Filter
       if (filterType === 'today' && session.lastActive < oneDayAgo) return false;
       if (filterType === 'mobile' && session.device.type !== 'Mobile') return false;
@@ -196,20 +214,20 @@ export const AdminPage: React.FC = () => {
 
       return ipMatch || countryMatch || cityMatch || deviceMatch || actionsMatch;
     });
-  }, [sessions, filterType, searchQuery]);
+  }, [activeSessions, filterType, searchQuery]);
 
   // Aggregate Metrics
   const stats = useMemo(() => {
-    const totalViews = events.filter((e) => e.type === 'pageview').length;
-    const totalClicks = events.filter((e) => e.type === 'click').length;
-    const totalCvDownloads = events.filter((e) => e.type === 'cv_download').length;
-    const totalWhatsApp = events.filter((e) => e.type === 'whatsapp_click').length;
-    const totalContacts = events.filter((e) => e.type === 'contact_submit').length;
-    const uniqueIps = new Set(sessions.map((s) => s.ip)).size;
+    const totalViews = activeEvents.filter((e) => e.type === 'pageview').length;
+    const totalClicks = activeEvents.filter((e) => e.type === 'click').length;
+    const totalCvDownloads = activeEvents.filter((e) => e.type === 'cv_download').length;
+    const totalWhatsApp = activeEvents.filter((e) => e.type === 'whatsapp_click').length;
+    const totalContacts = activeEvents.filter((e) => e.type === 'contact_submit').length;
+    const uniqueIps = new Set(activeSessions.map((s) => s.ip)).size;
 
     // Top Countries
     const countryCount: Record<string, { name: string; flag: string; count: number }> = {};
-    sessions.forEach((s) => {
+    activeSessions.forEach((s) => {
       const c = s.location.country || 'Unknown';
       if (!countryCount[c]) {
         countryCount[c] = { name: c, flag: s.location.flag || '🌐', count: 0 };
@@ -220,7 +238,7 @@ export const AdminPage: React.FC = () => {
 
     // Device breakdown
     const devices = { Desktop: 0, Mobile: 0, Tablet: 0 };
-    sessions.forEach((s) => {
+    activeSessions.forEach((s) => {
       const type = s.device.type || 'Desktop';
       devices[type] = (devices[type] || 0) + 1;
     });
@@ -231,18 +249,18 @@ export const AdminPage: React.FC = () => {
       totalCvDownloads,
       totalWhatsApp,
       totalContacts,
-      uniqueVisitors: sessions.length,
+      uniqueVisitors: activeSessions.length,
       uniqueIps,
       topCountries,
       devices
     };
-  }, [events, sessions]);
+  }, [activeEvents, activeSessions]);
 
   // Chart: Events Over Time (hourly / daily distribution)
   const timelineChartData = useMemo(() => {
     const map: Record<string, { time: string; Views: number; Clicks: number; Conversions: number }> = {};
 
-    const sortedEvents = [...events].sort((a, b) => a.timestamp - b.timestamp);
+    const sortedEvents = [...activeEvents].sort((a, b) => a.timestamp - b.timestamp);
     sortedEvents.forEach((ev) => {
       const date = new Date(ev.timestamp);
       const timeKey = `${date.getMonth() + 1}/${date.getDate()} ${date.getHours()}:00`;
@@ -257,7 +275,7 @@ export const AdminPage: React.FC = () => {
     });
 
     return Object.values(map).slice(-12);
-  }, [events]);
+  }, [activeEvents]);
 
   // Chart: Device Pie
   const devicePieData = useMemo(() => {
@@ -271,7 +289,7 @@ export const AdminPage: React.FC = () => {
   // Popular Actions
   const popularActions = useMemo(() => {
     const map: Record<string, number> = {};
-    events.forEach((ev) => {
+    activeEvents.forEach((ev) => {
       if (ev.target) {
         map[ev.target] = (map[ev.target] || 0) + 1;
       }
@@ -280,7 +298,7 @@ export const AdminPage: React.FC = () => {
       .map(([name, count]) => ({ name: name.length > 25 ? name.slice(0, 25) + '...' : name, count }))
       .sort((a, b) => b.count - a.count)
       .slice(0, 6);
-  }, [events]);
+  }, [activeEvents]);
 
   // Quick Action: Clear Data
   const handleClearData = () => {
@@ -538,7 +556,7 @@ export const AdminPage: React.FC = () => {
           >
             <span>Live Action Feed</span>
             <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500/20 text-emerald-400">
-              {events.length}
+              {activeEvents.length}
             </span>
           </button>
         </div>
@@ -756,6 +774,26 @@ export const AdminPage: React.FC = () => {
                     {type === 'conversions' ? '🎯 Key Actions' : type}
                   </button>
                 ))}
+
+                <div className="h-4 w-[1px] bg-white/10 mx-1 hidden sm:block" />
+
+                <button
+                  type="button"
+                  onClick={() => setHideBots(!hideBots)}
+                  className={`px-3 py-1.5 rounded-lg text-xs font-semibold flex items-center gap-1.5 transition-all ${
+                    hideBots
+                      ? 'bg-emerald-500/20 text-emerald-300 border border-emerald-500/40'
+                      : 'bg-amber-500/20 text-amber-300 border border-amber-500/40'
+                  }`}
+                  title={hideBots ? 'Automated crawlers and health-check bots are hidden' : 'Showing all network traffic'}
+                >
+                  <span>{hideBots ? '🛡️ Real Humans' : '🤖 All Traffic (incl. Bots)'}</span>
+                  {botSessionsCount > 0 && hideBots && (
+                    <span className="px-1.5 py-0.5 rounded-full text-[10px] bg-emerald-500/30 text-emerald-200">
+                      {botSessionsCount} bots hidden
+                    </span>
+                  )}
+                </button>
               </div>
             </div>
 
@@ -949,12 +987,12 @@ export const AdminPage: React.FC = () => {
                 <h3 className="text-base font-semibold text-white">Live Event Stream</h3>
                 <p className="text-xs text-neutral-400">Chronological feed of every click, view, and tap</p>
               </div>
-              <span className="text-xs text-neutral-500 font-mono">Showing {events.length} events</span>
+              <span className="text-xs text-neutral-500 font-mono">Showing {activeEvents.length} events</span>
             </div>
 
             <div className="space-y-2.5 max-h-[600px] overflow-y-auto pr-2">
-              {events.length > 0 ? (
-                [...events]
+              {activeEvents.length > 0 ? (
+                [...activeEvents]
                   .sort((a, b) => b.timestamp - a.timestamp)
                   .map((ev, i) => (
                     <div

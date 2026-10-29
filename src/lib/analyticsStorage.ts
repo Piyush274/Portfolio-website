@@ -113,6 +113,18 @@ export async function fetchAllCloudEvents(): Promise<AnalyticsEvent[] | null> {
   return null;
 }
 
+export function isBotSession(session: Partial<VisitorSession>): boolean {
+  if (session.isBot) return true;
+  const isp = (session.location?.isp || '').toLowerCase();
+  const screen = session.device?.screen || '';
+  const os = session.device?.os || '';
+  const browser = (session.device?.browser || '').toLowerCase();
+  if (isp.includes('amazon.com') || isp.includes('microsoft corporation')) return true;
+  if (screen === '800x600' && os === 'Linux') return true;
+  if (/bot|crawl|spider|headless|lighthouse|preview|vercel/i.test(browser)) return true;
+  return false;
+}
+
 export function groupEventsIntoSessions(events: AnalyticsEvent[]): VisitorSession[] {
   const sessionsMap = new Map<string, VisitorSession>();
 
@@ -121,6 +133,8 @@ export function groupEventsIntoSessions(events: AnalyticsEvent[]): VisitorSessio
 
   for (const ev of sorted) {
     const key = ev.sessionId || ev.visitorId || 'anon';
+    const isBot = ev.isBot || isBotSession({ location: ev.location, device: ev.device });
+
     if (!sessionsMap.has(key)) {
       sessionsMap.set(key, {
         sessionId: ev.sessionId,
@@ -134,6 +148,7 @@ export function groupEventsIntoSessions(events: AnalyticsEvent[]): VisitorSessio
         referrer: ev.referrer || 'Direct',
         pagesVisited: [ev.page],
         totalActions: 1,
+        isBot,
         events: [ev]
       });
     } else {
@@ -142,6 +157,7 @@ export function groupEventsIntoSessions(events: AnalyticsEvent[]): VisitorSessio
       session.durationSeconds = Math.max(0, Math.round((ev.timestamp - session.firstSeen) / 1000));
       session.totalActions += 1;
       session.events.push(ev);
+      if (isBot) session.isBot = true;
 
       if (!session.pagesVisited.includes(ev.page)) {
         session.pagesVisited.push(ev.page);

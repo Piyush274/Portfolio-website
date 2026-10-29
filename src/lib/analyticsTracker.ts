@@ -68,6 +68,19 @@ export function getDeviceInfo(): DeviceInfo {
   };
 }
 
+export function isAutomatedBot(): boolean {
+  if (typeof navigator === 'undefined') return false;
+  if ((navigator as any).webdriver) return true;
+  const ua = (navigator.userAgent || '').toLowerCase();
+  if (/bot|crawler|spider|headless|lighthouse|pingdom|vercel|preview|mediapartners|slurp|wget|curl/i.test(ua)) {
+    return true;
+  }
+  if (typeof window !== 'undefined' && window.screen.width === 800 && window.screen.height === 600) {
+    return true;
+  }
+  return false;
+}
+
 let isTrackingDisabled = false;
 export function setAdminTrackingDisabled(disabled: boolean) {
   isTrackingDisabled = disabled;
@@ -87,6 +100,10 @@ export async function trackEvent(
 
   try {
     const location = await getVisitorLocation();
+    const isBot =
+      isAutomatedBot() ||
+      Boolean(location.isp?.includes('Amazon.com') || location.isp?.includes('Microsoft Corporation'));
+
     const event: AnalyticsEvent = {
       id: generateId('ev'),
       visitorId: getVisitorId(),
@@ -99,7 +116,8 @@ export async function trackEvent(
       ip: location.ip,
       location,
       device: getDeviceInfo(),
-      referrer: typeof document !== 'undefined' ? document.referrer || 'Direct' : 'Direct'
+      referrer: typeof document !== 'undefined' ? document.referrer || 'Direct' : 'Direct',
+      isBot
     };
 
     await saveEvent(event);
