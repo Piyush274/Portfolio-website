@@ -1,9 +1,28 @@
 import { AnalyticsEvent, DeviceInfo, EventType } from '../types/analytics';
 import { getVisitorLocation } from './geoService';
-import { saveEvent } from './analyticsStorage';
+import { saveEvent, isIpIgnored } from './analyticsStorage';
 
 const VISITOR_ID_KEY = 'portfolio_visitor_id';
 const SESSION_ID_KEY = 'portfolio_session_id';
+const IGNORE_DEVICE_KEY = 'portfolio_ignore_device';
+
+export function isDeviceExcluded(): boolean {
+  try {
+    return localStorage.getItem(IGNORE_DEVICE_KEY) === 'true';
+  } catch (e) {
+    return false;
+  }
+}
+
+export function setDeviceExcluded(excluded: boolean): void {
+  try {
+    if (excluded) {
+      localStorage.setItem(IGNORE_DEVICE_KEY, 'true');
+    } else {
+      localStorage.removeItem(IGNORE_DEVICE_KEY);
+    }
+  } catch (e) {}
+}
 
 function generateId(prefix: string): string {
   return `${prefix}_${Date.now().toString(36)}_${Math.random().toString(36).substring(2, 8)}`;
@@ -91,7 +110,8 @@ export async function trackEvent(
   target?: string,
   details?: Record<string, any>
 ): Promise<void> {
-  if (isTrackingDisabled) return;
+  // If tracking is disabled or this device is excluded as an admin device, skip
+  if (isTrackingDisabled || isDeviceExcluded()) return;
 
   // Don't track events happening on the /admin page to avoid clutter
   if (typeof window !== 'undefined' && window.location.pathname.startsWith('/admin')) {
@@ -100,6 +120,11 @@ export async function trackEvent(
 
   try {
     const location = await getVisitorLocation();
+
+    // Skip if visitor IP matches owner's excluded PC / Mobile IP
+    if (isIpIgnored(location.ip)) {
+      return;
+    }
     const isBot =
       isAutomatedBot() ||
       Boolean(location.isp?.includes('Amazon.com') || location.isp?.includes('Microsoft Corporation'));

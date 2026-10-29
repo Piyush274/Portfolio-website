@@ -43,14 +43,82 @@ export function subscribeToLiveEvents(callback: (event: AnalyticsEvent) => void)
   };
 }
 
+const IGNORED_IPS_KEY = 'portfolio_ignored_ips';
+// Default includes Piyush's Jio IPv6 prefix covering both PC and Mobile
+export const DEFAULT_IGNORED_IPS = ['2409:40d7:100d:19eb'];
+
+export function getIgnoredIps(): string[] {
+  try {
+    const data = localStorage.getItem(IGNORED_IPS_KEY);
+    if (data) {
+      const parsed = JSON.parse(data);
+      if (Array.isArray(parsed)) {
+        return Array.from(new Set([...DEFAULT_IGNORED_IPS, ...parsed]));
+      }
+    }
+  } catch (e) {}
+  return [...DEFAULT_IGNORED_IPS];
+}
+
+export function addIgnoredIp(ip: string): void {
+  if (!ip) return;
+  const list = getIgnoredIps();
+  if (!list.includes(ip)) {
+    list.push(ip);
+    try {
+      localStorage.setItem(IGNORED_IPS_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+}
+
+export function removeIgnoredIp(ip: string): void {
+  const list = getIgnoredIps().filter((item) => item !== ip);
+  try {
+    localStorage.setItem(IGNORED_IPS_KEY, JSON.stringify(list));
+  } catch (e) {}
+}
+
+export function isIpIgnored(ip?: string): boolean {
+  if (!ip) return false;
+  const list = getIgnoredIps();
+  const lower = ip.toLowerCase();
+  return list.some((ignored) => lower.startsWith(ignored.toLowerCase()));
+}
+
+export async function purgeEventsForIp(ip: string): Promise<void> {
+  // Purge from local storage
+  try {
+    const events = getAllEvents().filter((ev) => !ev.ip.startsWith(ip));
+    localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(events));
+  } catch (e) {}
+
+  // Purge from Firebase
+  try {
+    const res = await fetch(`${FIREBASE_DB_URL}/events.json`);
+    if (res.ok) {
+      const data = await res.json();
+      if (data) {
+        for (const [key, ev] of Object.entries(data as Record<string, any>)) {
+          if (ev.ip?.startsWith(ip)) {
+            fetch(`${FIREBASE_DB_URL}/events/${key}.json`, { method: 'DELETE' }).catch(() => {});
+          }
+        }
+      }
+    }
+  } catch (e) {}
+}
+
 export function getAllEvents(): AnalyticsEvent[] {
   try {
     const data = localStorage.getItem(EVENTS_STORAGE_KEY);
     if (!data) return [];
     const parsed: AnalyticsEvent[] = JSON.parse(data) || [];
-    // Automatically purge any previously stored demo mock events
+    // Automatically purge demo events and ignored owner IP events
     const clean = parsed.filter(
-      (ev) => !ev.id?.startsWith('demo_') && !ev.visitorId?.startsWith('demo_')
+      (ev) =>
+        !ev.id?.startsWith('demo_') &&
+        !ev.visitorId?.startsWith('demo_') &&
+        !isIpIgnored(ev.ip)
     );
     if (clean.length !== parsed.length) {
       localStorage.setItem(EVENTS_STORAGE_KEY, JSON.stringify(clean));
@@ -101,9 +169,12 @@ export async function fetchAllCloudEvents(): Promise<AnalyticsEvent[] | null> {
       const data = await res.json();
       if (data) {
         const events: AnalyticsEvent[] = Object.values(data);
-        // Ensure no demo events
+        // Ensure no demo events or ignored owner IP events
         return events.filter(
-          (ev) => !ev.id?.startsWith('demo_') && !ev.visitorId?.startsWith('demo_')
+          (ev) =>
+            !ev.id?.startsWith('demo_') &&
+            !ev.visitorId?.startsWith('demo_') &&
+            !isIpIgnored(ev.ip)
         );
       }
     }
